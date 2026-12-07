@@ -184,6 +184,24 @@ export STARSHIP_CONFIG="$HOME/projects/dotfiles/dots/starship.toml"
 ZLE_RPROMPT_INDENT=0 # let the right-hand "─╯" sit flush against the edge
 eval "$(starship init zsh)"
 
+# ctrl+h/j/k/l -> `aerospace focus` (only where aerospace exists, so ssh/Linux keep defaults)
+# Replaces: backspace(^H), accept-line(^J), kill-line(^K), clear-screen(^L).
+# Still available: Backspace/Enter keys, ^U, cmd+k in Ghostty. Optional: bindkey '^X^K' kill-line
+if (( $+commands[aerospace] )); then
+  _aerospace_focus() { command aerospace focus "$1" &>/dev/null }
+  aerospace-focus-left()  { _aerospace_focus left }
+  aerospace-focus-down()  { _aerospace_focus down }
+  aerospace-focus-up()    { _aerospace_focus up }
+  aerospace-focus-right() { _aerospace_focus right }
+  zle -N aerospace-focus-left; zle -N aerospace-focus-down
+  zle -N aerospace-focus-up;   zle -N aerospace-focus-right
+  for _km in emacs viins vicmd; do
+    bindkey -M $_km '^H' aerospace-focus-left '^J' aerospace-focus-down \
+                    '^K' aerospace-focus-up   '^L' aerospace-focus-right
+  done
+  unset _km
+fi
+
 # Machine-local aliases (not tracked in dotfiles repo)
 [[ -f ~/.aliases.local ]] && source ~/.aliases.local
 export PATH="$HOME/.local/bin:$PATH"

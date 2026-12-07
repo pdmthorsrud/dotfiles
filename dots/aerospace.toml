@@ -116,6 +116,9 @@ on-mode-changed = []
     # end tell'
     # '''
 
+    # Open a new Ghostty window regardless of focused app
+    ctrl-enter = 'exec-and-forget open -na Ghostty'
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
     ctrl-slash = 'layout tiles horizontal vertical'
     ctrl-comma = 'layout accordion horizontal vertical'
@@ -205,3 +208,8 @@ on-mode-changed = []
     ctrl-shift-j = ['join-with down', 'mode main']
     ctrl-shift-k = ['join-with up', 'mode main']
     ctrl-shift-l = ['join-with right', 'mode main']
+
+# Make sure new Ghostty windows are tiled, not floating on top of the focused one
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'layout tiling'
