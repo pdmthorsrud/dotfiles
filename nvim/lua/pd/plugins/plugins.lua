@@ -1,5 +1,4 @@
 return {
-    "christoomey/vim-tmux-navigator",
     -- preview markdown in the browser (localhost server, live reload)
     {
         "brianhuster/live-preview.nvim",

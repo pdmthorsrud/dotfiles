@@ -1,6 +1,7 @@
 require('pd.lazy')
 require('pd.set')
 require('pd.remap')
+require('pd.aerospace_nav')
 require('pd.telescope')
 require('pd.lualine')
 require('pd.devicons')

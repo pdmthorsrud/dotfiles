@@ -16,7 +16,7 @@ window-padding-y = 4
 window-padding-balance = true
 window-save-state = always
 macos-titlebar-style = tabs
-background-opacity = 0.7
+background-opacity = 0.8
 background-blur = 20
 
 mouse-hide-while-typing = true
@@ -29,6 +29,14 @@ macos-option-as-alt = true
 # Shell integration (replaces iterm2_shell_integration)
 shell-integration = zsh
 shell-integration-features = cursor,sudo,title
+
+# AeroSpace owns tiling: one Ghostty window per pane, no native tabs/splits.
+# ctrl+enter opens a new window; new windows inherit the cwd
+# (window-inherit-working-directory defaults to true, needs shell integration).
+keybind = ctrl+enter=new_window
+keybind = cmd+t=unbind
+keybind = cmd+d=unbind
+keybind = cmd+shift+d=unbind
 
 # Start tmux automatically (drop this line if you prefer a bare shell)
 # command = /opt/homebrew/bin/tmux new-session -A -s main
