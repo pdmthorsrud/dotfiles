@@ -140,8 +140,8 @@ esac
 # Aliases
 . ~/.aliases
 
-# iTerm2 shell integration
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+# iTerm2 shell integration (Ghostty loads its own via ghostty/config)
+[[ "$TERM_PROGRAM" == "iTerm.app" ]] && test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 # ============================================
 # NVM (lazy-loaded)

@@ -9,4 +9,7 @@ Use this at your own discretion. I will in no way promise that this won't screw 
 
 # Dependencies
 ## MacOS
-`pip3 install python-dotenv`
+None. `scripts/create_symlinks.py` (`-n` dry run, `-y` accept all) links everything into place, including Ghostty.
+
+# Terminals
+Ghostty: linked by `create_symlinks.py` (Rosé Pine config in `ghostty/config`). tmux is set up for `xterm-ghostty` truecolor/undercurl; iTerm2 integration only loads inside iTerm2.
