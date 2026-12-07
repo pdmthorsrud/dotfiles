@@ -8,7 +8,7 @@ config-version = 2
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = [
-  'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0',
+  'exec-and-forget borders active_color=0xffeb6f92 inactive_color=0xff494d64 width=5.0',
   'exec-and-forget sketchybar'
 ]
 # Notify Sketchybar about workspace change
@@ -76,12 +76,12 @@ on-mode-changed = []
 #                 See:
 #                 https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-    inner.horizontal = 8
-    inner.vertical =   8
-    outer.left =       8
-    outer.bottom =     8
-    outer.top =        45
-    outer.right =      8
+    inner.horizontal = 24
+    inner.vertical =   24
+    outer.left =       24
+    outer.bottom =     24
+    outer.top =        61
+    outer.right =      24
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -117,13 +117,18 @@ on-mode-changed = []
     # '''
 
     # Open a new Ghostty window regardless of focused app
-    ctrl-enter = 'exec-and-forget open -na Ghostty'
+    # Reuses the running instance (like cmd+n); launches Ghostty if not running.
+    ctrl-enter = '''exec-and-forget pgrep -qx ghostty && osascript -e 'tell application "Ghostty" to new window' -e 'tell application "Ghostty" to activate' || open -a Ghostty'''
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#layout
     ctrl-slash = 'layout tiles horizontal vertical'
     ctrl-comma = 'layout accordion horizontal vertical'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
+    ctrl-h = 'focus left'
+    ctrl-j = 'focus down'
+    ctrl-k = 'focus up'
+    ctrl-l = 'focus right'
     ctrl-cmd-h = 'focus left'
     ctrl-cmd-j = 'focus down'
     ctrl-cmd-k = 'focus up'
@@ -212,4 +217,4 @@ on-mode-changed = []
 # Make sure new Ghostty windows are tiled, not floating on top of the focused one
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
-run = 'layout tiling'
+run = ['layout tiling', 'layout tiles']
