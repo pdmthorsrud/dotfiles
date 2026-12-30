@@ -1,0 +1,20 @@
+---
+# https://gethomepage.dev/configs/settings/
+title: nas
+theme: dark
+color: slate # custom.css replaces these colours with Rosé Pine
+font: plex
+headerStyle: clean
+statusStyle: dot
+target: _self
+hideVersion: true
+disableCollapse: true
+useEqualHeights: true
+
+layout:
+  Media:
+    style: row
+    columns: 2
+  Links:
+    style: row
+    columns: 4

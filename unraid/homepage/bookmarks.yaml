@@ -1,0 +1,19 @@
+---
+# https://gethomepage.dev/configs/bookmarks/
+- Links:
+    - Unraid:
+        - icon: mdi-server-#ebbcba
+          href: http://nas
+          description: web UI
+    - Dotfiles:
+        - icon: si-github-#ebbcba
+          href: https://github.com/pdmthorsrud/dotfiles
+          description: github
+    - Unixporn:
+        - icon: si-reddit-#ebbcba
+          href: https://www.reddit.com/r/unixporn/
+          description: reddit
+    - Homepage:
+        - icon: mdi-book-open-variant-#ebbcba
+          href: https://gethomepage.dev/widgets/
+          description: docs

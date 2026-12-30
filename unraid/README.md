@@ -27,3 +27,12 @@ https://github.com/BurntSushi/ripgrep/releases and put `rg` in `/mnt/user/appdat
 ## If something breaks
 - `nvim --clean` starts without config or plugins.
 - `\vi` or `nano` work when the array is stopped.
+
+## Homepage theme
+Rosé Pine theme for [Homepage](https://gethomepage.dev), in `homepage/`.
+
+![Preview with sample data](homepage/preview.png)
+
+- Install or update: `./homepage/install.sh nas`. The server's previous config goes to `backup-<time>` in `/mnt/user/appdata/homepage`.
+- `services.yaml` is not in this repo. It stays on the server, and the installer only changes its icons and adds online/offline dots.
+- API keys live in the Homepage container as `HOMEPAGE_VAR_*` variables. Never commit them.
