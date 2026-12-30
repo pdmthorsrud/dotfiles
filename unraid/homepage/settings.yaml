@@ -12,12 +12,12 @@ disableCollapse: true
 useEqualHeights: true
 
 layout:
-  Media:
-    style: row
-    columns: 2
   Apps:
     style: row
     columns: 1
+  Media:
+    style: row
+    columns: 2
   Links:
     style: row
     columns: 4
