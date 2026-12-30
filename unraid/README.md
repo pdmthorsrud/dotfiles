@@ -34,5 +34,5 @@ Rosé Pine theme for [Homepage](https://gethomepage.dev), in `homepage/`.
 ![Preview with sample data](homepage/preview.png)
 
 - Install or update: `./homepage/install.sh nas`. The server's previous config goes to `backup-<time>` in `/mnt/user/appdata/homepage`.
-- `services.yaml` is not in this repo. It stays on the server, and the installer only changes its icons and adds online/offline dots.
-- API keys live in the Homepage container as `HOMEPAGE_VAR_*` variables. Never commit them.
+- Edit here, then install. All five files on the server are replaced, including `services.yaml`.
+- API keys live in the Homepage container, never in this repo: `HOMEPAGE_VAR_JELLYFIN_API_KEY`, `HOMEPAGE_VAR_IMMICH_API_KEY`, `HOMEPAGE_VAR_UNRAID_API_KEY`, `HOMEPAGE_VAR_QBITTORRENT_API_KEY`.

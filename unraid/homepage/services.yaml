@@ -1,0 +1,47 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+- Apps:
+    - FUTO Notes:
+        icon: mdi-note-text-#c4a7e7
+        href: http://nas:3005
+        siteMonitor: http://192.168.68.109:3005
+
+- Media:
+    - Jellyfin:
+        icon: si-jellyfin-#c4a7e7
+        siteMonitor: http://192.168.68.109:8096
+        href: http://nas:8096
+        widget:
+          type: jellyfin
+          url: http://192.168.68.109:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}"
+          enableBlocks: true
+          version: 2
+    - Immich:
+        icon: si-immich-#c4a7e7
+        siteMonitor: http://192.168.68.109:2283
+        href: http://nas:2283
+        widget:
+          type: immich
+          url: http://192.168.68.109:2283
+          key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+          version: 2
+    - Unraid:
+        icon: si-unraid-#c4a7e7
+        href: http://nas
+        siteMonitor: http://192.168.68.109
+        widget:
+          type: unraid
+          url: http://192.168.68.109
+          key: "{{HOMEPAGE_VAR_UNRAID_API_KEY}}"
+          pool1: cache
+          fields: ["status", "arrayFree", "pool1FreeSpace", "notifications"]
+    - qBittorrent:
+        icon: si-qbittorrent-#c4a7e7
+        href: http://nas:8080
+        siteMonitor: http://192.168.68.109:8080
+        widget:
+          type: qbittorrent
+          url: http://192.168.68.109:8080
+          key: "{{HOMEPAGE_VAR_QBITTORRENT_API_KEY}}"
