@@ -8,4 +8,3 @@ alias appdata='cd /mnt/user/appdata'
 N=/mnt/user/appdata/nvim
 alias nvim="PATH=$N/tools:\$PATH XDG_CONFIG_HOME=$N/config XDG_DATA_HOME=$N/data XDG_STATE_HOME=$N/state $N/bin/nvim"
 alias vim='nvim'
-alias vi='nvim'
