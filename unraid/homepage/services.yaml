@@ -6,6 +6,10 @@
         icon: mdi-note-text-#c4a7e7
         href: http://nas:3005
         siteMonitor: http://192.168.68.109:3005
+    - RelayK1:
+        icon: mdi-microphone-#c4a7e7
+        href: http://nas:8282
+        siteMonitor: http://192.168.68.109:8282
 
 - Media:
     - Jellyfin:
