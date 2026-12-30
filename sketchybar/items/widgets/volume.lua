@@ -100,6 +100,11 @@ local function volume_collapse_details()
   sbar.remove('/volume.device\\.*/')
 end
 
+-- Quote text for the shell, so a name like $(command) is treated as plain text
+local function shell_quote(text)
+  return "'" .. text:gsub("'", "'\\''") .. "'"
+end
+
 local current_audio_device = "None"
 local function volume_toggle_details(env)
   if env.BUTTON == "right" then
@@ -127,7 +132,7 @@ local function volume_toggle_details(env)
             width = popup_width,
             align = "center",
             label = { string = device, color = color },
-            click_script = 'SwitchAudioSource -s "' .. device .. '" && sketchybar --set /volume.device\\.*/ label.color=' .. colors.grey .. ' --set $NAME label.color=' .. colors.white
+            click_script = 'SwitchAudioSource -s ' .. shell_quote(device) .. ' && sketchybar --set /volume.device\\.*/ label.color=' .. colors.grey .. ' --set $NAME label.color=' .. colors.white
 
           })
           counter = counter + 1
